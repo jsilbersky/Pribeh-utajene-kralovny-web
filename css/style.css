@@ -1805,3 +1805,42 @@ em { font-style: italic; }
 }
 
 .photo-credit { margin-top: 1rem; text-align: right; font-size: .68rem; font-style: italic; opacity: .45; }
+
+/* ── Podcast: tmavá sekce, Spotify přehrávač se načte až po kliknutí ── */
+.podcast-section { position: relative; overflow: hidden; isolation: isolate; color: #f6efe4; background: #14100e; padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.podcast-bg { position: absolute; inset: -40px; z-index: -1; background-size: cover; background-position: center; filter: blur(38px) saturate(1.2) brightness(.45); transform: scale(1.1); }
+.podcast-section::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20,16,14,.55), rgba(20,16,14,.85)); }
+.podcast-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; max-width: 1000px; margin: 0 auto; }
+.podcast-cover { position: relative; }
+.podcast-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; box-shadow: 0 30px 70px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.12); }
+.podcast-eyebrow { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: #d9b36c; margin: 0 0 .9rem; }
+.podcast-title { font-family: inherit; font-weight: 400; font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.1; margin: 0 0 1rem; color: #fff; }
+.podcast-lead { font-size: 1.1rem; line-height: 1.7; margin: 0 0 1.75rem; color: rgba(246,239,228,.82); max-width: 44ch; }
+.spotify-wrap { overflow: hidden; border-radius: 12px; }
+.spotify-facade { display: flex; align-items: center; gap: 1.1rem; width: 100%; padding: 1rem 1.25rem; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.2); border-radius: 12px; cursor: pointer; text-align: left; font: inherit; color: inherit; backdrop-filter: blur(6px); transition: background .2s, transform .2s; }
+.spotify-facade:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
+.spotify-facade-play { flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: #1db954; color: #fff; display: flex; align-items: center; justify-content: center; padding-left: 3px; box-shadow: 0 0 0 0 rgba(29,185,84,.6); animation: podcastPulse 2.4s infinite; }
+.spotify-facade-text { display: flex; flex-direction: column; gap: .2rem; flex: 1; min-width: 0; }
+.spotify-facade-title { font-size: 1.1rem; font-weight: 500; }
+.spotify-facade-sub { font-size: .85rem; opacity: .7; }
+.spotify-facade-brand { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; opacity: .6; }
+@keyframes podcastPulse { 70% { box-shadow: 0 0 0 16px rgba(29,185,84,0); } 100% { box-shadow: 0 0 0 0 rgba(29,185,84,0); } }
+@media (prefers-reduced-motion: reduce) { .spotify-facade-play { animation: none; } }
+@media (max-width: 900px) {
+  .podcast-grid { grid-template-columns: 1fr; text-align: center; }
+  .podcast-cover { max-width: 320px; margin: 0 auto; }
+  .podcast-lead { margin-left: auto; margin-right: auto; }
+  .spotify-facade { text-align: left; }
+  .spotify-facade-brand { display: none; }
+}
+.podcast-mic { position: absolute; right: 7%; bottom: 7%; width: clamp(88px, 9vw, 116px); height: clamp(88px, 9vw, 116px); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #d9b36c; color: #1b130d; box-shadow: 0 12px 30px -8px rgba(0,0,0,.7), 0 0 0 7px rgba(20,16,14,.55); }
+.podcast-mic svg { width: 46%; height: 46%; }
+.spotify-facade-cover { flex-shrink: 0; width: 100px; height: 100px; object-fit: cover; border-radius: 6px; }
+.podcast-more { margin: 1.5rem 0 .6rem; font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; opacity: .6; }
+.podcast-pill { display: inline-block; padding: .5rem 1.1rem; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: inherit; text-decoration: none; transition: background .2s; }
+.podcast-pill:hover { background: rgba(255,255,255,.14); }
+@media (max-width: 760px) {
+  .podcast-mic { right: 6%; bottom: 6%; width: 76px; height: 76px; }
+  .spotify-facade-cover { width: 76px; height: 76px; }
+  .spotify-facade-play { width: 46px; height: 46px; }
+}

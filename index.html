@@ -21,7 +21,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
   <link rel="stylesheet" href="css/fonts.css?v=20260905a">
-  <link rel="stylesheet" href="css/style.css?v=20261106c">
+  <link rel="stylesheet" href="css/style.css?v=20261129f">
   <!-- Hero je CSS pozadí, prohlížeč ho objeví až po stažení stylů. Preload ho
        vytáhne dopředu, aby se LCP neodkládal o celý round-trip. -->
   <link rel="preload" as="image" href="images/karolina-meineke-muzikal-vizual.webp" fetchpriority="high">
@@ -360,6 +360,41 @@ divadelní jeviště. Světová premiéra se uskuteční v Divadle na Orlí v Br
   </div>
 </section>
 
+<!-- ── Podcast (Spotify, přehrávač se načte až po kliknutí – js/app.js) ──
+     Embed typu "show" vždy nabídne nejnovější díl, takže se při nahrání nové
+     epizody aktualizuje sám. Náhled je lokální, na Spotify nic neodchází. -->
+<section class="podcast-section" id="podcast" aria-label="Podcastová série Cesta k muzikálu">
+  <div class="podcast-bg" style="background-image:url('images/podcast-cesta-k-muzikalu.jpg')" aria-hidden="true"></div>
+  <div class="container">
+    <div class="podcast-grid">
+      <div class="podcast-cover fade-up">
+        <img src="images/podcast-cesta-k-muzikalu.jpg" alt="Žena v bílých šatech stojí zády na jevišti mezi padajícími okvětními lístky" width="640" height="640" loading="lazy" decoding="async">
+        <span class="podcast-mic" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8.5" y1="22" x2="15.5" y2="22"/></svg>
+        </span>
+      </div>
+      <div class="podcast-main fade-up">
+        <h2 class="podcast-title">Podcastová série</h2>
+        <p class="podcast-lead">Jak vznikal muzikál, nové informace o Karolině Meineke a další. Nahlédněte společně s tvůrci do zákulisí.</p>
+        <div class="spotify-wrap">
+          <button class="spotify-facade" id="spotifyFacade" type="button"
+                  data-src="https://open.spotify.com/embed/show/0opu3OZzWwJFv9d1XZK7G6?utm_source=generator"
+                  data-height="152"
+                  aria-label="Přehrát podcast Cesta k muzikálu na Spotify">
+            <img class="spotify-facade-cover" src="images/podcast-cesta-k-muzikalu.jpg" alt="" width="120" height="120" loading="lazy" decoding="async">
+            <span class="spotify-facade-text">
+              <span class="spotify-facade-title">Příběh utajené královny: Kde se vzal námět?</span>
+              <span class="spotify-facade-sub">Nejnovější díl · klikněte a poslouchejte přímo tady</span>
+              <span class="spotify-facade-brand">Spotify</span>
+            </span>
+            <span class="spotify-facade-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ── Napsali o Karolině Meineke ── -->
 <section class="section article-section" aria-label="Napsali o Karolině Meineke">
   <div class="container">
@@ -481,6 +516,6 @@ divadelní jeviště. Světová premiéra se uskuteční v Divadle na Orlí v Br
   <a href="https://goout.net/cs/pribeh-utajene-kralovny/ezqadri/" target="_blank" rel="noopener" class="btn-ticket">Koupit vstupenky</a>
 </div>
 
-<script src="js/app.js?v=20261013a"></script>
+<script src="js/app.js?v=20261129f"></script>
 </body>
 </html>

@@ -201,6 +201,7 @@
           <ul class="about-modal-list">
             <li><strong>Cloudflare</strong>: Poskytuje zabezpečení a doručování obsahu webu.</li>
             <li><strong>YouTube</strong>: Data zpracovává až po manuálním spuštění vloženého videa.</li>
+            <li><strong>Spotify</strong>: Data zpracovává až po kliknutí na přehrávač podcastu. Do té doby se na Spotify nic neodesílá.</li>
             <li><strong>Mapy.cz</strong>: Data zpracovává až po aktivním otevření mapy.</li>
           </ul>
 
@@ -349,6 +350,51 @@ document.addEventListener('DOMContentLoaded', () => {
       wrapper.appendChild(iframe);
       placeholder.style.display = 'none';
     });
+  });
+});
+
+// Lazy Spotify přehrávač – nic ze Spotify se nenačte, dokud někdo neklikne na dlaždici.
+// Název nejnovějšího dílu se bere z data/podcast.json (vlastní soubor webu, který
+// denně obnovuje GitHub Action), takže před kliknutím žádný požadavek na Spotify neodchází.
+document.addEventListener('DOMContentLoaded', () => {
+  const facade = document.getElementById('spotifyFacade');
+  if (!facade) return;
+  const titleEl = facade.querySelector('.spotify-facade-title');
+  fetch('data/podcast.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (d && d.title && titleEl) titleEl.textContent = d.title;
+  }).catch(() => {});
+
+  const showId = facade.dataset.src.match(/embed\/show\/([A-Za-z0-9]+)/)[1];
+  const height = facade.dataset.height || '152';
+
+  const plainIframe = () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = facade.dataset.src;
+    iframe.title = 'Podcast Cesta k muzikálu na Spotify';
+    iframe.width = '100%';
+    iframe.height = height;
+    iframe.style.cssText = 'display:block;border:0;border-radius:12px;';
+    iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    return iframe;
+  };
+
+  facade.addEventListener('click', () => {
+    const holder = document.createElement('div');
+    facade.replaceWith(holder);
+    // Spotify iFrame API umí přehrávání spustit rovnou po kliknutí na dlaždici.
+    // Když se nenačte, použije se obyčejný iframe a hraje se druhým kliknutím.
+    const fallback = () => { holder.replaceWith(plainIframe()); };
+    window.onSpotifyIframeApiReady = (api) => {
+      api.createController(holder, { uri: 'spotify:show:' + showId, width: '100%', height: Number(height) }, (ctrl) => {
+        ctrl.addListener('ready', () => ctrl.play());
+      });
+    };
+    const s = document.createElement('script');
+    s.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    s.async = true;
+    s.onerror = fallback;
+    document.head.appendChild(s);
   });
 });
 
