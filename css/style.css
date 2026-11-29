@@ -1814,7 +1814,7 @@ em { font-style: italic; }
 .podcast-cover { position: relative; }
 .podcast-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; box-shadow: 0 30px 70px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.12); }
 .podcast-eyebrow { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: #d9b36c; margin: 0 0 .9rem; }
-.podcast-title { font-family: inherit; font-weight: 400; font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.1; margin: 0 0 1rem; color: #fff; }
+.podcast-title { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.1; margin: 0 0 1rem; color: #fff; }
 .podcast-lead { font-size: 1.1rem; line-height: 1.7; margin: 0 0 1.75rem; color: rgba(246,239,228,.82); max-width: 44ch; }
 .spotify-wrap { overflow: hidden; border-radius: 12px; }
 .spotify-facade { display: flex; align-items: center; gap: 1.1rem; width: 100%; padding: 1rem 1.25rem; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.2); border-radius: 12px; cursor: pointer; text-align: left; font: inherit; color: inherit; backdrop-filter: blur(6px); transition: background .2s, transform .2s; }
