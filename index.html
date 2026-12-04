@@ -21,7 +21,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
   <link rel="stylesheet" href="css/fonts.css?v=20260905a">
-  <link rel="stylesheet" href="css/style.css?v=20261129g">
+  <link rel="stylesheet" href="css/style.css?v=20261204a">
   <!-- Hero je CSS pozadí, prohlížeč ho objeví až po stažení stylů. Preload ho
        vytáhne dopředu, aby se LCP neodkládal o celý round-trip. -->
   <link rel="preload" as="image" href="images/karolina-meineke-muzikal-vizual.webp" fetchpriority="high">
@@ -383,12 +383,17 @@ divadelní jeviště. Světová premiéra se uskuteční v Divadle na Orlí v Br
                   aria-label="Přehrát podcast Cesta k muzikálu na Spotify">
             <img class="spotify-facade-cover" src="images/podcast-cesta-k-muzikalu.jpg" alt="" width="120" height="120" loading="lazy" decoding="async">
             <span class="spotify-facade-text">
-              <span class="spotify-facade-title">Příběh utajené královny: Kde se vzal námět?</span>
+              <span class="spotify-facade-title">Příběh utajené královny - Karolina Meineke v Blansku</span>
               <span class="spotify-facade-sub">Nejnovější díl · klikněte a poslouchejte přímo tady</span>
               <span class="spotify-facade-brand">Spotify</span>
             </span>
             <span class="spotify-facade-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </button>
+        </div>
+        <!-- Starší díly – vyplní js/app.js z data/podcast.json, odkazy vedou na Spotify -->
+        <div class="podcast-archive" id="podcastArchive" hidden>
+          <p class="podcast-more">Starší díly</p>
+          <ol class="podcast-episodes" id="podcastEpisodes"></ol>
         </div>
       </div>
     </div>
@@ -516,6 +521,6 @@ divadelní jeviště. Světová premiéra se uskuteční v Divadle na Orlí v Br
   <a href="https://goout.net/cs/pribeh-utajene-kralovny/ezqadri/" target="_blank" rel="noopener" class="btn-ticket">Koupit vstupenky</a>
 </div>
 
-<script src="js/app.js?v=20261129g"></script>
+<script src="js/app.js?v=20261204a"></script>
 </body>
 </html>

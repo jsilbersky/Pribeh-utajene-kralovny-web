@@ -354,14 +354,47 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Lazy Spotify přehrávač – nic ze Spotify se nenačte, dokud někdo neklikne na dlaždici.
-// Název nejnovějšího dílu se bere z data/podcast.json (vlastní soubor webu, který
-// denně obnovuje GitHub Action), takže před kliknutím žádný požadavek na Spotify neodchází.
+// Název nejnovějšího dílu i seznam starších dílů se bere z data/podcast.json (vlastní
+// soubor webu, který jednou denně obnovuje GitHub Action), takže před kliknutím žádný požadavek na Spotify neodchází.
 document.addEventListener('DOMContentLoaded', () => {
   const facade = document.getElementById('spotifyFacade');
   if (!facade) return;
   const titleEl = facade.querySelector('.spotify-facade-title');
-  fetch('data/podcast.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
-    if (d && d.title && titleEl) titleEl.textContent = d.title;
+  fetch('data/podcast.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    const eps = (d && d.episodes) || [];
+    if (eps[0] && eps[0].title && titleEl) titleEl.textContent = eps[0].title;
+    // Starší díly (vše kromě nejnovějšího) jako odkazy na Spotify
+    const list = document.getElementById('podcastEpisodes');
+    const archive = document.getElementById('podcastArchive');
+    if (!list || !archive || eps.length < 2) return;
+    const fmt = (iso) => {
+      const [y, m, day] = (iso || '').split('-').map(Number);
+      return y ? `${day}. ${m}. ${y}` : '';
+    };
+    eps.slice(1).forEach((ep) => {
+      if (!ep.episode || !/^[A-Za-z0-9]+$/.test(ep.episode)) return;
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `https://open.spotify.com/episode/${ep.episode}`;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.className = 'podcast-episode';
+      const date = document.createElement('span');
+      date.className = 'podcast-episode-date';
+      date.textContent = fmt(ep.date);
+      const title = document.createElement('span');
+      title.className = 'podcast-episode-title';
+      title.textContent = ep.title || 'Díl podcastu';
+      const arrow = document.createElement('span');
+      arrow.className = 'podcast-episode-go';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '↗';
+      a.append(date, title, arrow);
+      a.setAttribute('aria-label', `${title.textContent} – poslechnout na Spotify (nové okno)`);
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    archive.hidden = !list.children.length;
   }).catch(() => {});
 
   const showId = facade.dataset.src.match(/embed\/show\/([A-Za-z0-9]+)/)[1];

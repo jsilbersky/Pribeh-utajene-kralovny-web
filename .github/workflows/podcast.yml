@@ -1,7 +1,7 @@
 name: Aktualizace podcastu
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '0 15 * * *'   # 16:00 SEČ (v létě 17:00), GitHub počítá v UTC
   workflow_dispatch:
 permissions:
   contents: write
